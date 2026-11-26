@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Master - App Documentation</title>
+    <style>
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #f4f7f6;
+            --text-color: #333;
+            --nav-bg: #fff;
+            --nav-width: 260px;
+            --header-height: 60px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--nav-width);
+            height: 100vh;
+            background: var(--nav-bg);
+            border-right: 1px solid #e0e0e0;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+        }
+
+        nav h1 {
+            font-size: 1.5em;
+            margin: 0 0 20px 0;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav li {
+            margin-bottom: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 1.1em;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: #f0f0f0;
+            color: #000;
+        }
+
+        nav a.active {
+            background-color: #007BFF;
+            /* primary color for selected item */
+            color: #fff;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        main {
+            margin-left: var(--nav-width);
+            padding: 40px;
+        }
+
+        section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #000;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 30px;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95em;
+        }
+
+        code {
+            font-family: "Courier New", Courier, monospace;
+            background: #eee;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+        }
+
+        ul.features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul.features li {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .note {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .support-info {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #eee;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        section {
+            overflow-x: auto;
+        }
+
+        @media (max-width: 800px) {
+            nav {
+                position: static;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 16px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>📘 Loan Master</h1>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#requirements">Compatibility &amp; Requirements</a></li>
+            <li><a href="#folder-structure">Folder Structure</a></li>
+            <li><a href="#usage">Basic Usage (User Guide)</a></li>
+            <li><a href="#demo">Demo Instructions</a></li>
+            <li><a href="#setup">Setup and installation</a></li>
+            <li><a href="#customization">Customization Guide</a></li>
+            <li><a href="#admob">Google AdMob Setup</a></li>
+            <li><a href="#release">Build for Release</a></li>
+            <li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
+            <li><a href="#support">Support</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="introduction">
+            <div style="text-align: center; margin-bottom: 40px; padding: 20px; border-radius: 10px;
+        background: linear-gradient(135deg, #4CAF50, #00BFA4);">
+
+                <p style="font-size: 2.5rem; color: #ffffff; opacity: 0.9;">
+                    Loan Master - Financial Toolkit
+                </p>
+                <p style="font-size: 1.2rem; color: #ffffff; opacity: 0.9;">
+                    A complete Flutter app for loan and deposit calculations, built with GetX and Material 3.
+                </p>
+                <!-- Version Name & Version -->
+                <p style="font-size: 1.3rem; color: #fff; margin-top: 15px;">
+
+                    <strong>Version:</strong> 1.0.1
+                </p>
+            </div>
+            <h2>🏦 Overview & Introduction</h2>
+            <p>Thank you for purchasing Loan Master. This document provides all the necessary information to get you
+                started with the app, from basic usage to full customization.</p>
+            <p>Loan Master is a modern Flutter-based financial toolkit that lets users calculate loans and deposits,
+                compare loan offers, check affordability, track active loans, and manage their full calculation
+                history &mdash; all offline, on-device. It features a Material 3 UI with light/dark theming, six
+                bundled languages, biometric/PIN app lock, and a clean GetX-based architecture that's easy to
+                customize and extend.</p>
+
+            <h3>Technical Specifications</h3>
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Details</th>
+                </tr>
+
+                <tr>
+                    <td>Platforms</td>
+                    <td>Android and iOS</td>
+                </tr>
+                <tr>
+                    <td>Framework</td>
+                    <td>Flutter 3.44.4 (stable)</td>
+                </tr>
+                <tr>
+                    <td>Dart</td>
+                    <td>3.12.2</td>
+                </tr>
+                <tr>
+                    <td>Java JDK</td>
+                    <td>17 (built and tested with Amazon Corretto 17)</td>
+                </tr>
+                <tr>
+                    <td>IDE</td>
+                    <td>Android Studio 2026.1 or VS Code</td>
+                </tr>
+                <tr>
+                    <td>State Management</td>
+                    <td>GetX</td>
+                </tr>
+                <tr>
+                    <td>Local Storage</td>
+                    <td>SharedPreferences</td>
+                </tr>
+                <tr>
+                    <td>Author</td>
+                    <td>Coder-Camp App</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="features">
+            <h2>🚀 Features</h2>
+            <ul class="features">
+                <li>💰 <strong>Loan Calculator</strong> – calculate EMI, total interest, and repayment, with an
+                    amortization schedule and chart.</li>
+                <li>🏦 <strong>Deposit Calculator</strong> – calculate FDR or DPS (recurring deposit) maturity.</li>
+                <li>⚖️ <strong>Loan Comparison</strong> – compare two loan offers side by side.</li>
+                <li>🧮 <strong>Affordability Calculator</strong> – estimate the loan amount a user can comfortably
+                    afford.</li>
+                <li>📋 <strong>History Management</strong> – filterable Loan History (by loan type) and Deposit
+                    History (by FDR/DPS) tabs, with sorting and per-item detail dialogs.</li>
+                <li>📂 <strong>My Loans</strong> – manually add and track multiple active loans, edit or delete
+                    entries, and see them separately from calculator history.</li>
+                <li>⏰ <strong>Payment Reminders</strong> – local notifications for upcoming EMI due dates.</li>
+                <li>📱 <strong>Home Screen Widget (Android)</strong> – shows the next upcoming EMI directly on the device home
+                    screen.</li>
+                <li>📄 <strong>PDF & CSV Export</strong> – export amortization schedules and share them.</li>
+                <li>🔒 <strong>App Lock</strong> – secure the app with a PIN and/or biometric (fingerprint/Face ID)
+                    unlock.</li>
+                <li>👋 <strong>Onboarding Flow</strong> – a first-run walkthrough for new users.</li>
+                <li>🌗 <strong>Light/Dark Theme</strong> – full Material 3 theming with a one-tap toggle.</li>
+                <li>🌐 <strong>Multi-language</strong> – built-in English, Bangla, Arabic, Spanish, French, and
+                    Hindi translations (GetX Translations).</li>
+                <li>💱 <strong>Currency Settings</strong> – select and customize the preferred currency symbol and
+                    format.</li>
+                <li>💾 <strong>Local Storage</strong> – versioned SharedPreferences storage for offline
+                    persistence.</li>
+                <li>⚙️ <strong>GetX State Management</strong> – efficient and scalable structure.</li>
+                <li>📢 <strong>Google AdMob Ads</strong> – banner and interstitial ads for monetization.</li>
+                <li>🚪 <strong>Exit Confirmation</strong> – confirms before closing the app from the home screen.</li>
+            </ul>
+        </section>
+
+        <section id="requirements">
+            <h2>🛠️ Compatibility &amp; Requirements</h2>
+            <p>Loan Master is a fully offline app with no backend or server component. Compatibility is determined
+                by your build toolchain and the target device's OS version.</p>
+            <table>
+                <tr>
+                    <th>Requirement</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td>Flutter SDK</td>
+                    <td>3.44.4 (stable) &mdash; the version the app is built and tested on</td>
+                </tr>
+                <tr>
+                    <td>Dart SDK</td>
+                    <td>3.x (bundled with Flutter)</td>
+                </tr>
+                <tr>
+                    <td>Android</td>
+                    <td>Minimum API 24 (Android 7.0); target and compile SDK 36</td>
+                </tr>
+                <tr>
+                    <td>iOS</td>
+                    <td>Minimum iOS 15.0</td>
+                </tr>
+                <tr>
+                    <td>Build tools</td>
+                    <td>JDK 17; Android Gradle Plugin 8.11.2; Gradle 8.14.3; Kotlin 2.2.20; Xcode and CocoaPods for
+                        iOS builds (macOS only)</td>
+                </tr>
+                <tr>
+                    <td>Firebase</td>
+                    <td>Not required</td>
+                </tr>
+                <tr>
+                    <td>Node.js / backend server</td>
+                    <td>Not required &mdash; all data is stored on the device</td>
+                </tr>
+                <tr>
+                    <td>Google AdMob account</td>
+                    <td>Optional &mdash; only needed to show live ads (see <a href="#admob">AdMob Setup</a>)</td>
+                </tr>
+                <tr>
+                    <td>State Management</td>
+                    <td>GetX</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="folder-structure">
+            <h2>🧩 Folder Structure</h2>
+            <p>The download contains two folders: <code>documentation</code> (this guide) and <code>loan_master</code>
+                (the Flutter source code). The source follows a clean GetX structure, where every screen is a module
+                with its own bindings, controllers, and views.</p>
+            <pre><code>loan_master/
+├── android/                    # Android project (Gradle, manifest, MainActivity)
+├── ios/                        # iOS project (Xcode workspace, Info.plist, Podfile)
+├── assets/                     # App icon, splash images
+├── lib/
+│   ├── main.dart               # App entry point
+│   └── app/
+│       ├── common/             # Shared widgets (buttons, text fields, dialogs, chart, theme toggle)
+│       ├── core/
+│       │   ├── config/         # app_config.dart – app name, tagline, version
+│       │   ├── controllers/    # App-wide controllers: settings, locale, app lock
+│       │   ├── theme/          # colors.dart, theme.dart, typography.dart
+│       │   ├── translations/   # app_translations.dart – all 6 languages
+│       │   └── utils/          # AdMob, notifications, home widget, PDF/CSV export, storage
+│       ├── modules/            # One folder per screen (bindings / controllers / views)
+│       │   ├── home/                     # Bottom navigation + side drawer
+│       │   ├── emi_calculator/           # Loan (EMI) calculator
+│       │   ├── emi_result/               # EMI result and amortization schedule
+│       │   ├── deposit_calculation/      # FDR / DPS calculator
+│       │   ├── deposit_result/           # Deposit result
+│       │   ├── loan_comparison/          # Compare two loans
+│       │   ├── affordability_calculator/ # Affordability calculator
+│       │   ├── history/                  # Loan and deposit history
+│       │   ├── my_loan/                  # My Loans list
+│       │   ├── add_my_loan/              # Add / edit a loan
+│       │   ├── currency_settings/        # Currency selection
+│       │   ├── app_lock/                 # PIN and biometric lock screen
+│       │   └── onboarding/               # First-run walkthrough
+│       └── routes/             # GetX routes (app_pages.dart, app_routes.dart)
+├── test/
+├── pubspec.yaml                # Dependencies and splash configuration
+└── flutter_launcher_icons.yaml # App icon configuration</code></pre>
+        </section>
+
+        <section id="usage">
+            <h2>📱 Basic Usage (User Guide)</h2>
+            <p>This section is for non-technical users and explains how to use the app's main features.</p>
+            <p>Navigation is split into two places: the <strong>bottom bar</strong> (EMI Calculator, Deposit
+                Calculator, History, My Loans) for the most-used screens, and the <strong>side drawer</strong> (tap
+                the menu icon, top-left) for everything else — Affordability Calculator, Compare Loans, Currency
+                Settings, Language, Theme, and App Lock.</p>
+
+            <h3>Calculating a Loan (EMI)</h3>
+            <ol>
+                <li>Open the app; it opens on the <strong>EMI Calculator</strong> tab.</li>
+                <li>Choose a <strong>Loan Type</strong> (Home, Car, Personal, Credit Card, etc.).</li>
+                <li>Enter the <strong>Loan Amount</strong> (e.g., $10000).</li>
+                <li>Enter the <strong>Annual Interest Rate</strong> (e.g., 5.5%).</li>
+                <li>Enter the <strong>Loan Tenure</strong>. You can switch between Years or Months.</li>
+                <li>Optionally set <strong>Payment Frequency</strong>, <strong>Interest Type</strong>, an
+                    <strong>Extra Payment</strong>, and the <strong>Loan Start Date</strong>.</li>
+                <li>Tap <strong>"Calculate"</strong> to see your <strong>Monthly EMI</strong>, <strong>Total
+                        Interest Payable</strong>, <strong>Total Repayment</strong>, and the full amortization
+                    schedule with a principal-vs-interest chart. The result is saved to your Loan History
+                    automatically.</li>
+                <li>From the result screen you can <strong>export the schedule to PDF or CSV</strong> and share it.
+                </li>
+            </ol>
+
+            <h3>Calculating a Deposit</h3>
+            <ol>
+                <li>From the bottom bar, select <strong>"Deposit Calculator"</strong>.</li>
+                <li>Choose the deposit type: <strong>FDR (Fixed Deposit)</strong> or <strong>DPS (recurring
+                        deposit)</strong>.</li>
+                <li>Enter the <strong>Principal Amount</strong>, <strong>Interest Rate</strong>, and
+                    <strong>Term</strong>.
+                </li>
+                <li>Tap <strong>"Calculate"</strong> to see your <strong>Maturity Amount</strong> and <strong>Total
+                        Interest Earned</strong>.</li>
+            </ol>
+
+            <h3>Comparing Loans & Checking Affordability</h3>
+            <ul>
+                <li><strong>Compare Loans:</strong> Open it from the drawer to compare two loan offers (amount,
+                    rate, tenure) side by side and see which one costs less overall.</li>
+                <li><strong>Affordability Calculator:</strong> Open it from the drawer, enter income and expenses,
+                    to estimate the loan amount that fits comfortably within your budget.</li>
+            </ul>
+
+            <h3>Managing History & My Loans</h3>
+            <ul>
+                <li><strong>History tab:</strong> Switch between the <strong>Loan History</strong> and
+                    <strong>Deposit History</strong> tabs to see every saved calculation. Loan History can be
+                    filtered by loan type (All / Home / Car / Personal / Credit Card, etc.) and Deposit History by
+                    type (All / FDR / DPS); both can be sorted and tapped for full details.</li>
+                <li><strong>My Loans tab:</strong> Manually add loans you're already paying off (separate from the
+                    calculator), edit their details, or delete them. Payment reminder notifications and the home
+                    screen widget are driven from this list.</li>
+            </ul>
+
+            <h3>App Lock & Security</h3>
+            <ol>
+                <li>Open the drawer and enable <strong>"App Lock"</strong>.</li>
+                <li>Set up a 4-digit PIN; if the device supports it, you can also enable
+                    <strong>Biometric Unlock</strong> (fingerprint/Face ID) as a faster alternative to the PIN.</li>
+                <li>The app will now require the PIN or biometric to open.</li>
+            </ol>
+
+            <h3>Changing Theme & Language</h3>
+            <ol>
+                <li>Open the drawer.</li>
+                <li><strong>Theme:</strong> Next to "Theme", choose <strong>System</strong> (follows the device
+                    setting), <strong>Light</strong>, or <strong>Dark</strong>.</li>
+                <li><strong>Language:</strong> Tap the language row to choose from English, Bangla, Arabic,
+                    Spanish, French, or Hindi.</li>
+            </ol>
+
+            <h3>Changing Currency</h3>
+            <ol>
+                <li>Open the drawer.</li>
+                <li><strong>Currency Settings:</strong> Tap the currency row to select or customize your currency
+                    symbol and format (e.g., $, €, £).</li>
+            </ol>
+        </section>
+
+        <section id="demo">
+            <h2>▶️ Demo Instructions</h2>
+            <table>
+                <tr>
+                    <th>Demo login email</th>
+                    <td>Not applicable &mdash; the app has no login screen</td>
+                </tr>
+                <tr>
+                    <th>Demo login password</th>
+                    <td>Not applicable &mdash; the app has no user accounts</td>
+                </tr>
+            </table>
+            <p>Loan Master has <strong>no user accounts, sign-up, or login screen</strong>. Install the app and it opens
+                straight into the EMI Calculator.</p>
+            <ul>
+                <li>To test the <strong>Loan / Deposit calculators</strong>, enter any sample amount, rate, and
+                    tenure and tap <strong>Calculate</strong>.</li>
+                <li>To test <strong>App Lock</strong>, open the side drawer &rarr; App Lock, and set any 4-digit PIN
+                    (for example <code>1234</code>). Enable biometrics too if your device supports it. This PIN is
+                    set locally on each device, not a fixed demo password, since the app has no backend accounts.</li>
+                <li>To test <strong>multi-language</strong> support, open the side drawer &rarr; Language, and
+                    switch between the 6 bundled languages.</li>
+            </ul>
+        </section>
+
+        <section id="setup">
+            <h2>⚙️ Setup and installation</h2>
+            <p>To set up the project on your local machine, please follow these steps:</p>
+            <ol>
+                <li>Install <strong>Flutter 3.44.4</strong> and <strong>JDK 17</strong>, then run
+                    <code>flutter doctor</code> and fix any issues it reports.</li>
+                <li>Set up your preferred IDE (<strong>Android Studio</strong> or <strong>VS Code</strong>) with the
+                    Flutter and Dart plugins.</li>
+                <li>Extract the downloaded ZIP file. It contains a <code>documentation</code> folder and a
+                    <code>loan_master</code> folder.</li>
+                <li>Open the <code>loan_master</code> folder in your IDE.</li>
+                <li>Open a terminal in the <code>loan_master</code> folder and run <code>flutter pub get</code> to
+                    install all dependencies.</li>
+                <li><strong>Android:</strong> start an emulator or connect a device, then run
+                    <code>flutter run</code>.</li>
+                <li><strong>iOS (macOS only):</strong> run <code>cd ios &amp;&amp; pod install &amp;&amp; cd ..</code>,
+                    then <code>flutter run</code>. For a physical iPhone, open <code>ios/Runner.xcworkspace</code> in
+                    Xcode and select your team under <em>Signing &amp; Capabilities</em>.</li>
+            </ol>
+        </section>
+
+        <section id="customization">
+            <h2>🧭 Customization Guide (Reskinning)</h2>
+            <p>This guide will help you reskin the app with your own branding.</p>
+
+            <h3>1. Change App Name</h3>
+            <p>Edit the display name for Android in <code>AndroidManifest.xml</code></p>
+            <!-- IMPORTANT: Place your image named 'change_app_name.png' in the 'assets' folder. -->
+            <img src="assets/change_app_name.png" alt="How to change app name">
+
+            <p>Edit the display iOS App Name</p>
+            <!-- IMPORTANT: Place your image named 'change_app_name.png' in the 'assets' folder. -->
+            <img src="assets/ios_app_name.png" alt="How to change app name">
+
+            <p style="margin-top:20px;">Also update the in-app brand name, tagline, and version shown in the app
+                bar, drawer header, and About text by editing
+                <code>lib/app/core/config/app_config.dart</code>:</p>
+            <pre><code>class AppConfig {
+  static const String appName = 'Loan Master';
+  static const String appTagline = 'Smart Financial Tools &amp; Savings';
+  static const String appVersion = '1.0.1';
+}</code></pre>
+
+            <h3>2. Change Package Name & Bundle ID</h3>
+            <p>The easiest way is to use the <code>change_app_package_name</code> package. Add it as a dev dependency,
+                then run it from the project folder:</p>
+            <pre><code>dart pub add --dev change_app_package_name
+dart run change_app_package_name:main com.yourcompany.newname</code></pre>
+            <p>Or change it manually:</p>
+            <!-- IMPORTANT: Place your image named 'change_package_name.png' in the 'assets' folder. -->
+            <img src="assets/change_package_name.png" alt="How to change package name">
+
+            <p style="margin-top:20px;"><strong>For iOS (Manual Check):</strong> Open the project in Xcode
+                (<code>open ios/Runner.xcworkspace</code>), select "Runner", go to the "General" tab, and update the
+                "Bundle Identifier".</p>
+
+            <!-- IMPORTANT: Place your image named 'ios_bundle_id.png' in the 'assets' folder. -->
+            <img src="assets/ios_bundle_id.png" alt="Change iOS Bundle ID in Xcode">
+
+            <h3>3. Change App Icon</h3>
+            <p>Replace <code>assets/icon/icon.png</code> with your own icon (1024&times;1024 PNG recommended) and run
+                the following command:</p>
+            <pre><code>dart run flutter_launcher_icons</code></pre>
+            <!-- IMPORTANT: Place your image named 'update_app_icon.png' in the 'assets' folder. -->
+            <img src="assets/update_app_icon.png" alt="How to update app icon">
+
+
+            <h3>4. Change Splash Screen</h3>
+            <p>Replace <code>assets/splash.png</code> (and <code>assets/android12.png</code> for the Android 12+
+                splash). The splash settings are in the <code>flutter_native_splash</code> section of
+                <code>pubspec.yaml</code>; by default the native splash is enabled for Android only
+                (<code>ios: false</code>) &mdash; set <code>ios: true</code> to use it on iOS too. Then run:</p>
+            <pre><code>dart run flutter_native_splash:create</code></pre>
+            <!-- IMPORTANT: Place your image named 'edit_splash_screen.png' in the 'assets' folder. -->
+            <img src="assets/edit_splash_screen.png" alt="How to edit splash screen">
+
+
+            <h3>5. Change Theme & Colors</h3>
+            <p>All theme and color settings (including the dedicated dark-mode palette) are located in
+                <code>lib/app/core/theme/colors.dart</code>. Modify the values to match your brand.</p>
+            <!-- IMPORTANT: Place your image named 'change_theme_colors.png' in the 'assets' folder. -->
+            <img src="assets/change_theme_colors.png" alt="Change theme colors">
+
+            <h3>6. Add or Edit Languages</h3>
+            <p>All in-app text is translated via GetX Translations in
+                <code>lib/app/core/translations/app_translations.dart</code>, which holds one key/value map per
+                locale (English, Bangla, Arabic, Spanish, French, Hindi). To add a new language:</p>
+            <ol>
+                <li>Duplicate one of the existing locale maps in <code>app_translations.dart</code> and translate
+                    each value.</li>
+                <li>Register the new locale (code + label) in
+                    <code>lib/app/core/controllers/locale_controller.dart</code> so it appears in the drawer's
+                    language picker.</li>
+            </ol>
+
+            <h3>7. Configure App Lock</h3>
+            <p>The PIN and biometric app-lock flow lives in <code>lib/app/modules/app_lock/</code>, controlled by
+                <code>lib/app/core/controllers/app_lock_controller.dart</code>. It is off by default and enabled per
+                device from the drawer; no code changes are required to use it as-is.</p>
+        </section>
+
+        <section id="admob">
+            <h2>📢 Google AdMob Ads Setup</h2>
+            <p>The app ships with Google's official <strong>test</strong> ad IDs, so ads display during development
+                without an account. To earn revenue, replace them with your own AdMob IDs as described below.</p>
+            <div class="note">
+                <strong>Buyer responsibility:</strong> You are solely responsible for creating and managing your own
+                Google AdMob account, for complying with the
+                <a href="https://support.google.com/admob/answer/6128543" target="_blank">AdMob program policies</a>
+                and the Google Play / App Store policies that apply to ads, and for any costs, fees, or taxes
+                associated with your AdMob account. The author does not provide AdMob accounts, is not responsible for
+                account suspensions or policy violations, and does not guarantee any ad revenue.
+            </div>
+
+            <h3>Android Setup</h3>
+            <p>Open <code>android/app/src/main/AndroidManifest.xml</code> and add the following
+                <code>&lt;meta-data&gt;</code> tag with your AdMob App ID.
+            </p>
+            <pre><code>&lt;meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-YOUR_ADMOB_APP_ID"/&gt;</code></pre>
+            <!-- IMPORTANT: Place your image named 'admob_android.png' in the 'assets' folder. -->
+            <img src="assets/admob_android2.png" alt="AdMob Android Setup in AndroidManifest.xml">
+
+
+            <h3>iOS Setup</h3>
+            <p>Open <code>ios/Runner/Info.plist</code> and add the <code>GADApplicationIdentifier</code> key with your
+                AdMob App ID.</p>
+            <pre><code>&lt;key&gt;GADApplicationIdentifier&lt;/key&gt;
+&lt;string&gt;ca-app-pub-YOUR_ADMOB_APP_ID&lt;/string&gt;</code></pre>
+            <!-- IMPORTANT: Place your image named 'admob_ios.png' in the 'assets' folder. -->
+            <img src="assets/admob_ios.png" alt="AdMob iOS Setup in Info.plist">
+
+            <h3>Update Ad Unit IDs</h3>
+            <p>Open <code>lib/app/core/utils/admob_service.dart</code> and replace the test ad unit IDs with your real
+                ones.</p>
+            <img src="assets/admob_android.png" alt="AdMob">
+            <div class="note">
+                <strong>Important:</strong> Replace all test IDs with your real AdMob IDs before building for release.
+            </div>
+        </section>
+
+        <section id="release">
+            <h2>🧾 Build for Release</h2>
+            <p>Once customization is complete, you can build the production-ready app files.</p>
+            <h3>Android</h3>
+            <p>Before publishing, sign the app with your own upload key by following the
+                <a href="https://docs.flutter.dev/deployment/android#sign-the-app" target="_blank">Flutter Android
+                    signing guide</a>. Never share your keystore or <code>key.properties</code> file.</p>
+            <pre><code># App Bundle for Google Play
+flutter build appbundle --release
+
+# APK for direct installation
+flutter build apk --release</code></pre>
+            <h3>iOS</h3>
+            <pre><code>flutter build ios --release</code></pre>
+            <p>After running the iOS build command, open <code>ios/Runner.xcworkspace</code> in Xcode to archive and
+                upload.</p>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>🧰 Troubleshooting &amp; FAQ</h2>
+            <p>Most build problems come from a mismatched toolchain. Before anything else, run
+                <code>flutter doctor</code> and fix any issues it reports, then run:</p>
+            <pre><code>flutter clean
+flutter pub get</code></pre>
+
+            <h3>Common build errors</h3>
+            <table>
+                <tr>
+                    <th>Error / symptom</th>
+                    <th>Cause and fix</th>
+                </tr>
+                <tr>
+                    <td><code>Because loan_amortization depends on ... version solving failed</code></td>
+                    <td>Your Flutter version is too old for the bundled packages. Upgrade to Flutter 3.44.4
+                        (<code>flutter upgrade</code>), then run <code>flutter pub get</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>Android Gradle plugin requires Java 17 to run</code> or
+                        <code>Unsupported class file major version</code></td>
+                    <td>Gradle is using the wrong JDK. Install JDK 17 and select it in Android Studio under
+                        <em>Settings &rarr; Build, Execution, Deployment &rarr; Build Tools &rarr; Gradle &rarr; Gradle
+                            JDK</em>. From the terminal you can run
+                        <code>flutter config --jdk-dir &lt;path-to-jdk-17&gt;</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>uses-sdk:minSdkVersion ... cannot be smaller than version 24</code> or the app will
+                        not install</td>
+                    <td>The minimum supported Android version is 7.0 (API 24). Use an emulator or device running
+                        Android 7.0 or newer.</td>
+                </tr>
+                <tr>
+                    <td><code>Dependency ':flutter_local_notifications' requires core library desugaring</code></td>
+                    <td>Desugaring is already enabled in <code>android/app/build.gradle.kts</code>. If you replaced
+                        that file, keep <code>isCoreLibraryDesugaringEnabled = true</code> and the
+                        <code>coreLibraryDesugaring(...)</code> dependency.</td>
+                </tr>
+                <tr>
+                    <td>Gradle build hangs or fails with network / timeout errors</td>
+                    <td>The first build downloads Gradle and Android dependencies. Check your internet connection,
+                        then retry. If it keeps failing, delete <code>android/.gradle</code> and rebuild.</td>
+                </tr>
+                <tr>
+                    <td>iOS: <code>CocoaPods not installed</code> or
+                        <code>CocoaPods could not find compatible versions</code></td>
+                    <td>Install CocoaPods (<code>sudo gem install cocoapods</code> or
+                        <code>brew install cocoapods</code>), then run:
+                        <pre><code>cd ios
+pod deintegrate
+pod install --repo-update</code></pre></td>
+                </tr>
+                <tr>
+                    <td>iOS: <code>requires a higher minimum iOS deployment version</code> or
+                        <code>The iOS deployment target ... is set to 12.0, but the range of supported deployment target
+                            versions is 15.0 to ...</code></td>
+                    <td>The project targets iOS 15.0 and the <code>ios/Podfile</code> raises every plugin to 15.0 in its
+                        <code>post_install</code> block. If you replaced the Podfile, keep
+                        <code>platform :ios, '15.0'</code>, <code>use_modular_headers!</code>, and the
+                        <code>post_install</code> block, then run <code>pod install</code> again.</td>
+                </tr>
+                <tr>
+                    <td>iOS: <code>Include of non-modular header inside framework module 'google_mobile_ads...'</code></td>
+                    <td>The Podfile was switched to <code>use_frameworks!</code>. The Google Mobile Ads plugin does not
+                        build as a framework with current Xcode &mdash; use <code>use_modular_headers!</code> (the
+                        default in this project) instead.</td>
+                </tr>
+                <tr>
+                    <td>iOS: <code>No signing certificate</code> or
+                        <code>Signing for "Runner" requires a development team</code></td>
+                    <td>Open <code>ios/Runner.xcworkspace</code> in Xcode, select <strong>Runner</strong> &rarr;
+                        <strong>Signing &amp; Capabilities</strong>, and choose your Apple developer team. Change the
+                        Bundle Identifier if it is already taken.</td>
+                </tr>
+            </table>
+
+            <h3>Common configuration mistakes</h3>
+            <table>
+                <tr>
+                    <th>Symptom</th>
+                    <th>Cause and fix</th>
+                </tr>
+                <tr>
+                    <td>App crashes immediately on launch after changing AdMob IDs</td>
+                    <td>The AdMob <strong>App ID</strong> is missing or malformed. It must be set in both
+                        <code>AndroidManifest.xml</code> (<code>com.google.android.gms.ads.APPLICATION_ID</code>) and
+                        <code>Info.plist</code> (<code>GADApplicationIdentifier</code>). App IDs contain a
+                        <code>~</code>; ad <em>unit</em> IDs contain a <code>/</code>. Do not mix them up.</td>
+                </tr>
+                <tr>
+                    <td>Ads do not appear</td>
+                    <td>New AdMob accounts and ad units can take a few hours to start serving. Keep the test IDs
+                        while developing &mdash; clicking your own live ads can get your AdMob account suspended.</td>
+                </tr>
+                <tr>
+                    <td>Changed the package name, now the build fails</td>
+                    <td>Update <code>applicationId</code> in <code>android/app/build.gradle.kts</code> and the
+                        <code>MainActivity.kt</code> package declaration/folder together, or use
+                        <code>change_app_package_name</code> as described in the Customization Guide.</td>
+                </tr>
+                <tr>
+                    <td>Biometric unlock does nothing or crashes on Android</td>
+                    <td><code>MainActivity</code> must extend <code>FlutterFragmentActivity</code> (it does by
+                        default). Keep this if you edit <code>MainActivity.kt</code>.</td>
+                </tr>
+                <tr>
+                    <td>Face ID does nothing or crashes on iPhone</td>
+                    <td><code>Info.plist</code> must contain the <code>NSFaceIDUsageDescription</code> key (included
+                        by default). Keep it if you replace <code>Info.plist</code>.</td>
+                </tr>
+                <tr>
+                    <td>Payment reminder notifications never arrive</td>
+                    <td>On Android 13+ and iOS the user must allow notifications when prompted. If they were denied,
+                        enable them in the device's app settings.</td>
+                </tr>
+                <tr>
+                    <td>New app icon or splash screen does not show</td>
+                    <td>Re-run <code>dart run flutter_launcher_icons</code> or
+                        <code>dart run flutter_native_splash:create</code>, then uninstall the app from the
+                        device and run it again (launchers cache icons).</td>
+                </tr>
+            </table>
+
+            <h3>FAQ</h3>
+            <p><strong>Does the app need a server, Firebase, or Node.js?</strong><br>
+                No. Everything runs on the device and data is stored locally with SharedPreferences.</p>
+            <p><strong>Is there a demo login?</strong><br>
+                No. The app has no user accounts or login screen. The optional App Lock uses a PIN that each user
+                sets on their own device.</p>
+            <p><strong>Do I need an AdMob account?</strong><br>
+                Only if you want to show real ads and earn revenue. The app works with the included test IDs.</p>
+            <p><strong>Which platforms are supported?</strong><br>
+                Android and iOS.</p>
+            <p><strong>How do I add another language?</strong><br>
+                See <em>Customization Guide &rarr; Add or Edit Languages</em>.</p>
+        </section>
+
+        <section id="support">
+            <h2>📧 Support & Contact</h2>
+            <p>If you encounter any issues, have questions, or need help with customization, please contact us.</p>
+            <div class="support-info">
+                <strong>Whatsapp:</strong> +880 1744165013<br>
+                <strong>Email:</strong> codercampapp@gmail.com
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Coder-Camp. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script>
+        // Get all sidebar links
+        const navLinks = document.querySelectorAll('nav a');
+
+        // Add click event to each link
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+                // Add active class to the clicked link
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>
