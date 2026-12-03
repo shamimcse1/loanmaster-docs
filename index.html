@@ -214,6 +214,7 @@
     <nav>
         <h1>📘 Loan Master</h1>
         <ul>
+            <li><a href="#quick-start">Quick Start</a></li>
             <li><a href="#introduction">Introduction</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#requirements">Compatibility &amp; Requirements</a></li>
@@ -225,11 +226,29 @@
             <li><a href="#admob">Google AdMob Setup</a></li>
             <li><a href="#release">Build for Release</a></li>
             <li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
+            <li><a href="#updating">Updating to a New Version</a></li>
+            <li><a href="#third-party">Third-Party Services &amp; Costs</a></li>
+            <li><a href="#credits">Credits &amp; Licenses</a></li>
+            <li><a href="#ai-disclosure">AI Disclosure</a></li>
+            <li><a href="#changelog">Changelog</a></li>
             <li><a href="#support">Support</a></li>
         </ul>
     </nav>
 
     <main>
+        <section id="quick-start">
+            <h2>⚡ Quick Start</h2>
+            <ol>
+                <li>Install <strong>Flutter 3.44.4</strong> and <strong>JDK 17</strong>, then run <code>flutter doctor</code>.</li>
+                <li>Extract the ZIP and open the <code>loan_master</code> folder in Android Studio or VS Code.</li>
+                <li>Run <code>flutter pub get</code> in the <code>loan_master</code> folder.</li>
+                <li>Start an emulator or connect a device and run <code>flutter run</code> (iOS: run
+                    <code>pod install</code> in <code>ios/</code> first).</li>
+                <li>Before publishing, change the app name, package name and AdMob IDs, then build a release
+                    (see <a href="#customization">Customization Guide</a> and <a href="#release">Build for Release</a>).</li>
+            </ol>
+        </section>
+
         <section id="introduction">
             <div style="text-align: center; margin-bottom: 40px; padding: 20px; border-radius: 10px;
         background: linear-gradient(135deg, #4CAF50, #00BFA4);">
@@ -243,7 +262,7 @@
                 <!-- Version Name & Version -->
                 <p style="font-size: 1.3rem; color: #fff; margin-top: 15px;">
 
-                    <strong>Version:</strong> 1.0.1
+                    <strong>Version:</strong> 1.1.0
                 </p>
             </div>
             <h2>🏦 Overview & Introduction</h2>
@@ -251,7 +270,7 @@
                 started with the app, from basic usage to full customization.</p>
             <p>Loan Master is a modern Flutter-based financial toolkit that lets users calculate loans and deposits,
                 compare loan offers, check affordability, track active loans, and manage their full calculation
-                history &mdash; all offline, on-device. It features a Material 3 UI with light/dark theming, six
+                history &mdash; with all data stored on-device and no backend. It features a Material 3 UI with light/dark theming, six
                 bundled languages, biometric/PIN app lock, and a clean GetX-based architecture that's easy to
                 customize and extend.</p>
 
@@ -300,6 +319,9 @@
         <section id="features">
             <h2>🚀 Features</h2>
             <ul class="features">
+                <li>🏠 <strong>Home Dashboard</strong> – greeting header, total outstanding, active loans, next EMI
+                    and due date, quick actions, a quick EMI calculator, upcoming payments, a principal-vs-interest
+                    chart, recent calculations, and financial tips.</li>
                 <li>💰 <strong>Loan Calculator</strong> – calculate EMI, total interest, and repayment, with an
                     amortization schedule and chart.</li>
                 <li>🏦 <strong>Deposit Calculator</strong> – calculate FDR or DPS (recurring deposit) maturity.</li>
@@ -332,8 +354,10 @@
 
         <section id="requirements">
             <h2>🛠️ Compatibility &amp; Requirements</h2>
-            <p>Loan Master is a fully offline app with no backend or server component. Compatibility is determined
-                by your build toolchain and the target device's OS version.</p>
+            <p>Loan Master has no backend or server component, and all calculations and data stay on the device.
+                An internet connection is only used to load ads and, on first launch, to download the Google Fonts
+                typefaces (the app falls back to system fonts while offline). Compatibility is determined by your
+                build toolchain and the target device's OS version.</p>
             <table>
                 <tr>
                     <th>Requirement</th>
@@ -421,14 +445,31 @@
         <section id="usage">
             <h2>📱 Basic Usage (User Guide)</h2>
             <p>This section is for non-technical users and explains how to use the app's main features.</p>
-            <p>Navigation is split into two places: the <strong>bottom bar</strong> (EMI Calculator, Deposit
+            <p>Navigation is split into two places: the <strong>bottom bar</strong> (Home, EMI Calculator, Deposit
                 Calculator, History, My Loans) for the most-used screens, and the <strong>side drawer</strong> (tap
                 the menu icon, top-left) for everything else — Affordability Calculator, Compare Loans, Currency
                 Settings, Language, Theme, and App Lock.</p>
 
+            <h3>Using the Home Dashboard</h3>
+            <ul>
+                <li>The app opens on the <strong>Home</strong> tab. The green card shows your total outstanding
+                    amount, number of active loans, and the next EMI with its due date, based on the loans saved in
+                    <strong>My Loans</strong>.</li>
+                <li><strong>Quick Actions</strong> open the EMI, Deposit, Compare Loans, and Affordability
+                    calculators.</li>
+                <li><strong>Quick EMI Calculator</strong> gives an instant monthly EMI from amount, rate, and tenure
+                    (years or months) without saving anything.</li>
+                <li><strong>Upcoming Payments</strong> lists the next installment of each loan, marked
+                    <em>Due Soon</em> when it is within 7 days. <strong>Loan Breakdown</strong> shows principal vs.
+                    interest across all your loans, and <strong>Recent Calculations</strong> shows your latest EMI
+                    and deposit results.</li>
+                <li>Pull down to refresh. Until you add a loan, the dashboard shows an <strong>Add Loan</strong>
+                    button instead of totals.</li>
+            </ul>
+
             <h3>Calculating a Loan (EMI)</h3>
             <ol>
-                <li>Open the app; it opens on the <strong>EMI Calculator</strong> tab.</li>
+                <li>From the bottom bar (or Home &rarr; Quick Actions), open the <strong>EMI Calculator</strong>.</li>
                 <li>Choose a <strong>Loan Type</strong> (Home, Car, Personal, Credit Card, etc.).</li>
                 <li>Enter the <strong>Loan Amount</strong> (e.g., $10000).</li>
                 <li>Enter the <strong>Annual Interest Rate</strong> (e.g., 5.5%).</li>
@@ -511,8 +552,8 @@
                     <td>Not applicable &mdash; the app has no user accounts</td>
                 </tr>
             </table>
-            <p>Loan Master has <strong>no user accounts, sign-up, or login screen</strong>. Install the app and it opens
-                straight into the EMI Calculator.</p>
+            <p>Loan Master has <strong>no user accounts, sign-up, or login screen</strong>. Install the app and, after the
+                onboarding screens, it opens straight into the Home dashboard.</p>
             <ul>
                 <li>To test the <strong>Loan / Deposit calculators</strong>, enter any sample amount, rate, and
                     tenure and tap <strong>Calculate</strong>.</li>
@@ -819,6 +860,118 @@ pod install --repo-update</code></pre></td>
                 Android and iOS.</p>
             <p><strong>How do I add another language?</strong><br>
                 See <em>Customization Guide &rarr; Add or Edit Languages</em>.</p>
+        </section>
+
+        <section id="updating">
+            <h2>🔄 Updating to a New Version</h2>
+            <ol>
+                <li>Read the <a href="#changelog">Changelog</a> to see what changed.</li>
+                <li>Keep your project under version control (for example Git) and commit your customizations before
+                    updating.</li>
+                <li>Extract the new version into a separate folder; do not overwrite your project directly.</li>
+                <li>Compare the two folders (or apply the new version on a separate branch) and merge the changes into
+                    your project, keeping your own app name, package name, icons, colors, and AdMob IDs.</li>
+                <li>Run <code>flutter pub get</code>, then <code>flutter analyze</code> and a test build before
+                    publishing.</li>
+            </ol>
+            <p>Saved user data is upgraded automatically: version 1.1.0 rebuilds the payment schedules of loans saved
+                in My Loans by earlier versions the first time the app starts.</p>
+        </section>
+
+        <section id="third-party">
+            <h2>💳 Third-Party Services &amp; Costs</h2>
+            <p>Loan Master itself needs no paid service, server, or account to build and run. The optional services
+                below are run by third parties under their own terms, and any accounts, fees, or policy compliance
+                for them are the buyer's responsibility:</p>
+            <table>
+                <tr>
+                    <th>Service</th>
+                    <th>Needed for</th>
+                    <th>Cost</th>
+                </tr>
+                <tr>
+                    <td>Google AdMob</td>
+                    <td>Showing real ads and earning revenue (the app ships with Google's test ad IDs)</td>
+                    <td>Free account; subject to AdMob policies</td>
+                </tr>
+                <tr>
+                    <td>Google Play Console</td>
+                    <td>Publishing on Google Play</td>
+                    <td>One-time developer registration fee</td>
+                </tr>
+                <tr>
+                    <td>Apple Developer Program</td>
+                    <td>Publishing on the App Store and testing on physical iPhones</td>
+                    <td>Annual membership fee</td>
+                </tr>
+                <tr>
+                    <td>Google Fonts</td>
+                    <td>App typography (downloaded at runtime)</td>
+                    <td>Free (SIL Open Font License)</td>
+                </tr>
+            </table>
+            <p>Fees are set by the providers and can change; check their current pricing before you publish.</p>
+        </section>
+
+        <section id="credits">
+            <h2>🙏 Credits &amp; Licenses</h2>
+            <p>Loan Master uses the following open-source software and assets. Their licenses allow use in
+                commercial apps; keep their license notices when you redistribute the source.</p>
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Used for</th>
+                    <th>License</th>
+                </tr>
+                <tr><td>Flutter SDK</td><td>App framework</td><td>BSD 3-Clause</td></tr>
+                <tr><td>Poppins, Inter, Noto Sans Bengali (via google_fonts)</td><td>Typography</td><td>SIL Open Font License 1.1</td></tr>
+                <tr><td>Material Icons</td><td>Icons</td><td>Apache 2.0</td></tr>
+                <tr><td>get</td><td>State management, routing, translations</td><td>MIT</td></tr>
+                <tr><td>fl_chart</td><td>Charts</td><td>MIT</td></tr>
+                <tr><td>pdf</td><td>PDF export</td><td>Apache 2.0</td></tr>
+                <tr><td>csv</td><td>CSV export</td><td>MIT</td></tr>
+                <tr><td>google_mobile_ads</td><td>AdMob ads</td><td>Apache 2.0</td></tr>
+                <tr><td>flutter_screenutil</td><td>Responsive sizing</td><td>Apache 2.0</td></tr>
+                <tr><td>flutter_timezone</td><td>Device time zone for reminders</td><td>Apache 2.0</td></tr>
+                <tr><td>salomon_bottom_bar, dropdown_search, focus_detector_v2, cupertino_icons</td><td>UI widgets</td><td>MIT</td></tr>
+                <tr><td>google_fonts, shared_preferences, path_provider, share_plus, local_auth, home_widget,
+                        flutter_local_notifications, timezone, intl, crypto</td><td>Fonts, storage, sharing, biometrics,
+                        widget, notifications, formatting, PIN hashing</td><td>BSD-style</td></tr>
+            </table>
+            <p>Each package's full license text is included in its folder in the Flutter pub cache and listed on
+                <a href="https://pub.dev" target="_blank">pub.dev</a>.</p>
+        </section>
+
+        <section id="ai-disclosure">
+            <h2>🤖 AI Disclosure</h2>
+            <p>Parts of this item's source code and documentation were written with the help of AI coding
+                assistants. All AI-assisted work was reviewed, tested, and edited by the author before release.</p>
+        </section>
+
+        <section id="changelog">
+            <h2>📝 Changelog</h2>
+            <h3>v1.1.0</h3>
+            <ul>
+                <li>Added a Home dashboard tab: loan overview, quick actions, quick EMI calculator, upcoming
+                    payments, principal-vs-interest chart, recent calculations, financial tips, and a banner ad</li>
+                <li>Fixed the app not starting on iOS (notification setup was Android-only)</li>
+                <li>Fixed loans being saved twice on iOS</li>
+                <li>Fixed My Loans payment schedules using the wrong interest rate, and bi-weekly loans being scheduled
+                    yearly; existing saved loans are corrected automatically</li>
+                <li>Fixed bi-weekly schedules in the EMI calculator</li>
+                <li>Fixed the selected currency resetting to USD after restarting the app</li>
+                <li>Added dashboard translations for all six languages</li>
+            </ul>
+            <h3>v1.0.1</h3>
+            <ul>
+                <li>Raised iOS deployment target to 15.0 and added Face ID usage description</li>
+                <li>Added multi-loan-type support, loan type filtering in History, and exit confirmation dialog</li>
+                <li>Added PDF and CSV amortization export, yearly breakdown, and shareable result card</li>
+                <li>Added System, Light, and Dark theme selector</li>
+                <li>Added versioned local storage for saved loan and deposit history</li>
+                <li>Fixed Biometric Unlock switch, App Lock centering, and status bar rendering</li>
+                <li>Added unit tests and updated dependencies for Flutter 3.44.4</li>
+            </ul>
         </section>
 
         <section id="support">
